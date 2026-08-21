@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>취업교육팀 SD 1차콜 웹 가이드</title>
+  <style>
+    :root{
+      --bg:#f4f6fa;
+      --paper:#ffffff;
+      --text:#1f2937;
+      --muted:#6b7280;
+      --line:#e5e7eb;
+      --blue:#2563eb;
+      --blue-soft:#eff6ff;
+      --green:#047857;
+      --green-soft:#ecfdf5;
+      --amber:#b45309;
+      --amber-soft:#fff7ed;
+      --red:#b91c1c;
+      --red-soft:#fef2f2;
+      --navy:#111827;
+      --shadow:0 8px 24px rgba(17,24,39,.06);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR",Arial,sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.65;
+    }
+    .container{
+      max-width:980px;
+      margin:0 auto;
+      padding:30px 18px 60px;
+    }
+    .hero{
+      background:var(--navy);
+      color:#fff;
+      border-radius:20px;
+      padding:30px 32px;
+      box-shadow:var(--shadow);
+    }
+    .hero .eyebrow{
+      font-size:13px;
+      font-weight:800;
+      letter-spacing:.04em;
+      color:#93c5fd;
+      margin-bottom:8px;
+    }
+    .hero h1{
+      margin:0;
+      font-size:30px;
+      line-height:1.25;
+    }
+    .hero p{
+      margin:10px 0 0;
+      color:#d1d5db;
+      font-size:16px;
+    }
+    .chips{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      margin-top:18px;
+    }
+    .chip{
+      display:inline-block;
+      padding:7px 11px;
+      border-radius:999px;
+      background:rgba(255,255,255,.10);
+      font-size:13px;
+      font-weight:700;
+    }
+    .quick{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:12px;
+      margin:18px 0;
+    }
+    .quick .card{
+      background:var(--paper);
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:16px;
+      box-shadow:var(--shadow);
+    }
+    .quick b{display:block;margin-bottom:4px}
+    .quick span{color:var(--muted);font-size:13px}
+    .section{
+      background:var(--paper);
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:24px;
+      margin-top:16px;
+      box-shadow:var(--shadow);
+    }
+    .section h2{
+      margin:0 0 14px;
+      font-size:21px;
+      display:flex;
+      align-items:center;
+      gap:9px;
+    }
+    .num{
+      min-width:30px;
+      height:30px;
+      padding:0 8px;
+      border-radius:999px;
+      background:var(--blue);
+      color:#fff;
+      display:inline-grid;
+      place-items:center;
+      font-size:13px;
+      font-weight:800;
+    }
+    .script{
+      background:#f9fafb;
+      border-left:4px solid var(--blue);
+      border-radius:10px;
+      padding:16px 18px;
+      font-size:16px;
+      font-weight:600;
+      margin:12px 0;
+    }
+    .sub{
+      font-size:14px;
+      color:var(--muted);
+      margin-top:6px;
+    }
+    .box{
+      padding:14px 16px;
+      border-radius:12px;
+      border:1px solid var(--line);
+      margin:10px 0;
+    }
+    .box.good{background:var(--green-soft);border-color:#a7f3d0}
+    .box.warn{background:var(--amber-soft);border-color:#fed7aa}
+    .box.danger{background:var(--red-soft);border-color:#fecaca}
+    .box.blue{background:var(--blue-soft);border-color:#bfdbfe}
+    .box b{display:block;margin-bottom:5px}
+    ul,ol{padding-left:22px}
+    li{margin:5px 0}
+    .two{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+    }
+    .table-wrap{overflow-x:auto}
+    table{
+      width:100%;
+      border-collapse:collapse;
+      font-size:14px;
+      margin-top:10px;
+    }
+    th,td{
+      border:1px solid var(--line);
+      padding:12px 11px;
+      vertical-align:top;
+      text-align:left;
+    }
+    th{
+      background:#f9fafb;
+      font-weight:800;
+    }
+    .checklist{
+      list-style:none;
+      padding:0;
+      margin:0;
+    }
+    .checklist li{
+      padding:10px 0;
+      border-bottom:1px dashed var(--line);
+    }
+    .checklist li:last-child{border-bottom:0}
+    .checklist li::before{
+      content:"□";
+      margin-right:10px;
+      font-weight:800;
+      color:var(--blue);
+    }
+    .flow{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      align-items:center;
+      margin:10px 0 0;
+    }
+    .flow span{
+      background:#f3f4f6;
+      border:1px solid var(--line);
+      border-radius:999px;
+      padding:7px 11px;
+      font-weight:700;
+      font-size:13px;
+    }
+    .flow i{font-style:normal;color:#9ca3af}
+    .sticky-note{
+      background:#fff;
+      border:2px solid var(--navy);
+      border-radius:16px;
+      padding:18px;
+      margin-top:16px;
+    }
+    .sticky-note h3{margin:0 0 8px;font-size:17px}
+    .footer{
+      text-align:center;
+      color:var(--muted);
+      font-size:12px;
+      margin-top:24px;
+    }
+    @media(max-width:720px){
+      .quick,.two{grid-template-columns:1fr}
+      .hero{padding:24px 20px}
+      .hero h1{font-size:25px}
+      .section{padding:19px}
+    }
+    @media print{
+      body{background:#fff}
+      .container{max-width:none;padding:0}
+      .hero,.quick .card,.section{box-shadow:none}
+      .section{break-inside:avoid}
+      .hero{border-radius:0}
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+
+    <header class="hero">
+      <div class="eyebrow">취업교육팀 · SD 운영 가이드</div>
+      <h1>SD 1차콜 스크립트 v1.0</h1>
+      <p>신규 지원자 대상 5분 사전 통화 — 스크리닝, 고객 유형 분류, 정식 상담 예약까지</p>
+      <div class="chips">
+        <span class="chip">목표 통화시간 5분</span>
+        <span class="chip">과정 상세상담 X</span>
+        <span class="chip">고관여자는 상담 일정 확정</span>
+      </div>
+    </header>
+
+    <section class="quick">
+      <div class="card">
+        <b>SD의 역할</b>
+        <span>지원자의 기본 조건과 관심도를 빠르게 확인하고 다음 액션을 정합니다.</span>
+      </div>
+      <div class="card">
+        <b>SD가 하지 않는 것</b>
+        <span>상세 커리큘럼 설명, 장시간 취업상담, 과정별 전문 세일즈 상담</span>
+      </div>
+      <div class="card">
+        <b>다음 단계</b>
+        <span>고관여자는 전문 세일즈 담당자와 정식 상담 일정을 확정합니다.</span>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2><span class="num">0</span> 전체 흐름</h2>
+      <div class="flow">
+        <span>지원서 제출</span><i>→</i>
+        <span>SD 당일 1차콜</span><i>→</i>
+        <span>스크리닝</span><i>→</i>
+        <span>고/저관여 분류</span><i>→</i>
+        <span>정식 상담 예약</span><i>→</i>
+        <span>결제 + 고용24</span><i>→</i>
+        <span>최종 등록</span>
+      </div>
+      <div class="box blue">
+        <b>핵심</b>
+        1차콜의 목적은 “과정을 충분히 설명하는 것”이 아니라, <strong>상담 가치가 있는 지원자를 빠르게 선별하고 상담 가능한 상태로 넘기는 것</strong>입니다.
+      </div>
+    </section>
+
+    <section class="section">
+      <h2><span class="num">1</span> 인사 및 통화 가능 여부</h2>
+      <div class="script">
+        안녕하세요, OOO님. 패스트캠퍼스 <b>[과정명]</b> 과정에 지원해주셔서 연락드렸습니다.<br/>
+        지원해주신 내용 확인하면서 <b>수강 가능 여부와 몇 가지 기본 사항만 5분 정도 확인</b>드리려고 하는데 지금 잠깐 통화 가능하실까요?
+      </div>
+
+      <div class="box warn">
+        <b>지금 통화가 어려운 경우</b>
+        “네, 괜찮습니다. 오늘 중 다시 연락드릴 수 있도록 하겠습니다. 혹시 통화 가능하신 시간대가 있으실까요?”
+      </div>
+    </section>
+
+    <section class="section">
+      <h2><span class="num">2</span> 수업 일정 참여 가능 여부</h2>
+      <div class="script">
+        먼저 본 과정은 <b>[교육 기간 / 요일 / 시간 / 온·오프라인 방식]</b>으로 진행되는데요.<br/>
+        해당 일정에 전체적으로 참여 가능하실까요?
+      </div>
+      <ul>
+        <li>전체 일정 참여 가능 → 다음 질문 진행</li>
+        <li>일부 조정 필요 → 제약사항만 간단히 확인</li>
+        <li>사실상 참여 불가 → 정식 상담보다 참여 가능 여부 우선 판단</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2><span class="num">3</span> 지역 / 통학 가능 여부</h2>
+      <div class="script">
+        교육은 <b>[교육 장소]</b>에서 진행되는데요.<br/>
+        현재 거주 지역이 어디시고, 해당 장소까지 통학하시는 데에는 문제 없으실까요?
+      </div>
+      <div class="sub">오프라인 또는 일부 오프라인 과정에서 확인합니다. 실제 통학이 어려운 경우 상담 예약 전에 리스크를 확인합니다.</div>
+    </section>
+
+    <section class="section">
+      <h2><span class="num">4</span> 내일배움카드 확인</h2>
+      <div class="script">
+        이번 과정은 국민내일배움카드를 통해 신청하는 과정인데요.<br/>
+        혹시 <b>내일배움카드는 현재 발급받아 가지고 계실까요?</b>
+      </div>
+
+      <div class="two">
+        <div class="box good">
+          <b>카드 보유</b>
+          “네, 확인 감사합니다. 혹시 현재 카드 <b>사용 가능한 한도나 잔액</b>도 확인 가능하실까요?”
+        </div>
+        <div class="box warn">
+          <b>카드 미보유</b>
+          “아직 없으시군요. 과정 등록을 진행하려면 내일배움카드가 필요해서, 수강을 고려하고 계시다면 <b>가능한 빠르게 발급 신청</b>을 진행해주셔야 합니다.”
+        </div>
+      </div>
+
+      <div class="box blue">
+        <b>카드 미보유자 추가 안내</b>
+        “정식 상담을 진행하게 되면 상담 이후 바로 등록 절차까지 진행할 수 있도록 안내드리고 있어서요. <b>상담 전까지 카드 발급 절차를 진행</b>해주시면 좋습니다.”
+        <div class="sub">필요 시 “고용24에서 국민내일배움카드 발급 신청이 가능합니다.” 정도까지만 안내합니다.</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2><span class="num">5</span> KDT / 국비교육 수강 이력</h2>
+      <div class="script">
+        혹시 이전에 <b>K-디지털 트레이닝이나 다른 국비지원 교육을 수강하신 적</b>이 있으실까요?
+      </div>
+      <div class="box blue">
+        <b>수강 이력이 있는 경우</b>
+        “어떤 과정을 언제쯤 수강하셨는지 간단히 알 수 있을까요?”
+      </div>
+    </section>
+
+    <section class="section">
+      <h2><span class="num">6</span> 지원 목적 / 관심도 확인</h2>
+      <div class="script">
+        이번 <b>[과정명]</b>은 어떤 계기로 지원해주셨을까요?
+      </div>
+      <div class="box blue">
+        <b>필요 시 추가 질문 1개</b>
+        “현재 취업이나 이직을 준비하고 계신 상황이신가요, 아니면 관련 역량을 먼저 쌓아보려고 알아보고 계신 상황이실까요?”
+      </div>
+      <ul>
+        <li>취업 / 이직 의지가 명확한지</li>
+        <li>실제 수강 시점이 가까운지</li>
+        <li>해당 직무 / 산업에 관심이 있는지</li>
+        <li>단순 정보 수집 단계인지</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2><span class="num">7</span> 직무 / 관련 경험 확인</h2>
+      <div class="script">
+        혹시 현재 하시는 일이나 이전 경험 중에 <b>[과정 관련 직무/전공/프로젝트]</b>와 관련된 경험이 있으실까요?
+      </div>
+      <div class="sub">실력을 평가하는 단계가 아닙니다. 다음 상담자가 참고할 수 있도록 현재 직무, 전공, 관련 경험 정도만 확인합니다.</div>
+    </section>
+
+    <section class="section">
+      <h2><span class="num">8</span> 고관여 / 저관여 분류</h2>
+      <div class="two">
+        <div class="box good">
+          <b>고관여</b>
+          <ul>
+            <li>과정 참여 의사가 비교적 명확함</li>
+            <li>취업 / 이직 목표가 명확함</li>
+            <li>실제 일정 참여 가능</li>
+            <li>전문 상담을 받아보고 싶어 함</li>
+            <li>카드 보유 또는 발급 의사가 있음</li>
+            <li>등록 절차까지 구체적으로 질문함</li>
+          </ul>
+          <strong>→ 정식 상담 예약 적극 진행</strong>
+        </div>
+        <div class="box warn">
+          <b>저관여</b>
+          <ul>
+            <li>“그냥 한번 알아보려고 지원했어요.”</li>
+            <li>수강 시점이 불명확함</li>
+            <li>상담 의향이 낮음</li>
+            <li>다른 과정과 단순 비교 중</li>
+            <li>소극적으로 응답함</li>
+          </ul>
+          <strong>→ 무리하게 상담 예약하지 않고 리마인드 관리</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2><span class="num">9</span> 고관여자 정식 상담 예약</h2>
+      <div class="script">
+        말씀해주신 내용으로 보면 이 과정에 대해 조금 더 자세히 상담 받아보시면 좋을 것 같아요.<br/><br/>
+        지금 제가 드리는 전화는 기본적인 참여 조건을 확인하는 사전 통화이고요.<br/>
+        <b>커리큘럼이나 취업 방향, 과정이 OOO님에게 적합한지, 실제 등록 관련 내용은 전문 상담 담당자</b>가 별도로 자세히 안내드리고 있습니다.<br/><br/>
+        상담은 <b>[현장 방문 / 온라인 / 유선 등 가능 방식]</b>으로 진행할 수 있는데, <b>[가능 일정 제시]</b> 중 편하신 시간이 있으실까요?
+      </div>
+      <div class="box blue">
+        <b>예약 원칙</b>
+        가능하면 통화 중에 <strong>날짜 + 시간 + 상담 방식</strong>까지 확정합니다. “나중에 연락드릴게요”로 끝내지 않습니다.
+      </div>
+    </section>
+
+    <section class="section">
+      <h2><span class="num">10</span> 상담 전 필수 준비사항</h2>
+      <div class="script">
+        상담에서는 과정 안내뿐 아니라, 수강을 결정하시면 <b>가능한 당일에 결제와 고용24 신청까지</b> 이어서 진행할 수 있도록 도와드릴 예정입니다.<br/><br/>
+        그래서 상담 전에 몇 가지 준비 부탁드릴게요.
+      </div>
+      <ul class="checklist">
+        <li><b>내일배움카드</b> — 미발급자는 상담 전까지 최대한 발급 절차 진행</li>
+        <li><b>본인 명의 휴대폰</b> — 고용24 신청 시 본인 인증 필요</li>
+        <li><b>결제수단</b> — 상담 후 바로 등록할 수 있도록 준비</li>
+      </ul>
+      <div class="script">
+        네, 그럼 <b>[월/일 요일 OO시 / 상담 방식]</b>으로 예약해드리겠습니다.<br/>
+        상담 전에 필요한 사항은 문자로도 다시 한번 안내드릴게요. 일정 변경이 필요하시면 미리 연락 부탁드립니다.
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>상황별 대응 멘트</h2>
+
+      <div class="box warn">
+        <b>① 아직 고민 중이라고 하는 경우</b>
+        “네, 괜찮습니다. 아직 결정 전이신 것 같아서 과정 기본 정보는 문자로 다시 보내드릴게요. 확인해보시고 상담을 받아보고 싶으시면 말씀해주세요. 저희도 개강 전에 다시 한번 안내드리겠습니다.”
+      </div>
+
+      <div class="box good">
+        <b>② 관심은 있으나 지금 통화 시간이 없는 경우</b>
+        “네, 알겠습니다. 그럼 제가 과정 설명을 지금 길게 드리기보다는 전문 상담을 받을 수 있는 시간부터 잡아드릴게요. <b>[A시간]과 [B시간]</b> 중에는 언제가 더 괜찮으실까요?”
+      </div>
+
+      <div class="box blue">
+        <b>③ 상세한 과정 질문이 나오는 경우</b>
+        “네, 그 부분이 실제로 많이 궁금하실 것 같아요. 다만 제가 지금 드리는 전화는 기본 참여 조건을 확인하는 사전 연락이라 정확한 상담을 위해서는 전문 상담 담당자가 현재 경력이나 목표까지 같이 보고 설명드리는 게 좋습니다. <b>해당 부분도 상담에서 자세히 안내받으실 수 있도록 메모해서 전달드릴게요.</b>”
+      </div>
+
+      <div class="box danger">
+        <b>④ 수강하지 않겠다는 의사가 명확한 경우</b>
+        “네, 확인했습니다. 그러면 이번 과정은 참여하지 않는 것으로 처리하겠습니다. 말씀해주셔서 감사합니다.”
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>고객 유형 및 다음 액션 요약</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>상황</th>
+              <th>유형</th>
+              <th>다음 액션</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>결제 의향 명확 + 카드 있음</td>
+              <td>고관여_결제 예정</td>
+              <td>정식 상담 예약 및 등록 준비 안내</td>
+            </tr>
+            <tr>
+              <td>수강 의향 있음 + 카드 미발급</td>
+              <td>고관여_발급 필요</td>
+              <td>카드 발급 안내 + 상담 예약</td>
+            </tr>
+            <tr>
+              <td>관심 있으나 추가 설명/설득 필요</td>
+              <td>고관여_수강고민</td>
+              <td>정식 상담 예약</td>
+            </tr>
+            <tr>
+              <td>단순 관심 / 소극적 반응</td>
+              <td>저관여_단순관심</td>
+              <td>문자 중심 리마인드</td>
+            </tr>
+            <tr>
+              <td>명확한 거절 / 취소</td>
+              <td>-</td>
+              <td>상담 종료 / 연락 불필요</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>통화 종료 전 체크리스트</h2>
+      <ul class="checklist">
+        <li>수업 일정 참여 가능 여부 확인</li>
+        <li>지역 및 통학 가능 여부 확인</li>
+        <li>내일배움카드 보유 여부 확인</li>
+        <li>내일배움카드 잔액 확인 여부</li>
+        <li>KDT / 국비교육 수강 이력 확인</li>
+        <li>현재 직무 / 관련 경험 확인</li>
+        <li>지원 동기 및 수강 목적 확인</li>
+        <li>고관여 / 저관여 분류</li>
+        <li>고관여자의 경우 정식 상담 일정 확정</li>
+        <li>카드 미발급자의 경우 발급 안내</li>
+        <li>상담 예약자의 경우 본인 명의 휴대폰 / 결제수단 준비 안내</li>
+        <li>다음 액션을 상담 로그에 기록</li>
+      </ul>
+    </section>
+
+    <section class="sticky-note">
+      <h3>SD가 꼭 기억할 6가지</h3>
+      <ol>
+        <li><b>5분을 넘기지 않는다.</b></li>
+        <li><b>설명보다 질문한다.</b></li>
+        <li>상세 질문은 전문 상담으로 넘긴다.</li>
+        <li>고관여자는 가능한 한 통화 중 상담 일정을 확정한다.</li>
+        <li>정식 상담의 목표는 결제 + 고용24까지 이어지는 것이다.</li>
+        <li>상담 전 카드·본인 명의 휴대폰·결제 준비 상태를 만든다.</li>
+      </ol>
+    </section>
+
+    <div class="footer">취업교육팀 SD 1차콜 웹 가이드 · v1.0</div>
+
+  </main>
+</body>
+</html>
